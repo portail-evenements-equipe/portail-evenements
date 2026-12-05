@@ -4,7 +4,7 @@
     "exclude": [
       "/api/*",
       "/assets/*",
-      "/**/*.{png,jpg,jpeg,gif,svg,webp,avif,ico}"
+      "/*.{css,js,svg,png,jpg,jpeg,gif,ico,webp,json,txt,map}"
     ]
   },
   "platform": {
