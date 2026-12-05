@@ -1,16 +1,63 @@
-# React + Vite
+# Portail des événements
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Une application responsive en français pour découvrir des événements et s’y
+inscrire. L’interface React récupère les événements auprès d’une API Azure
+Functions v4.
 
-Currently, two official plugins are available:
+## Structure du projet
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- `src/` : interface React, composants et styles CSS.
+- `src/events.js` : petit jeu de données conservé pour le test existant.
+- `api/src/functions/` : fonctions HTTP pour les événements et les inscriptions.
+- `api/src/data/events.js` : événements proposés et logique de filtrage.
+- `api/src/validation.js` : validation pure des inscriptions.
+- `public/staticwebapp.config.json` : configuration Azure Static Web Apps.
 
-## React Compiler
+Les inscriptions sont validées puis confirmées par l’API, mais ne sont pas
+enregistrées : le projet n’utilise ni base de données ni autre ressource Azure.
+Les données d’événements sont également définies en mémoire dans le code.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Lancement en local
 
-## Expanding the Oxlint configuration
+Prérequis : Node.js 20 ou plus récent et Azure Functions Core Tools v4.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+Dans un premier terminal, à la racine du projet :
+
+```sh
+npm install
+npm run dev
+```
+
+Dans un second terminal, démarrez l’API :
+
+```sh
+cd api
+npm install
+npm start
+```
+
+Vite transmet automatiquement les requêtes `/api` à Azure Functions sur
+`http://localhost:7071`. L’interface est accessible à l’adresse indiquée par
+Vite, habituellement `http://localhost:5173`.
+
+L’API expose `GET /api/events` (filtres facultatifs `q` et `categorie`),
+`GET /api/events/{id}` et `POST /api/registrations` avec un corps JSON contenant
+`eventId`, `nom` et `email`.
+
+## Vérifications
+
+À la racine du projet :
+
+```sh
+npm test
+npm run lint
+npm run build
+```
+
+## Déploiement
+
+Déployez le dépôt avec Azure Static Web Apps. Lors de la création de la
+ressource, configurez **App location** sur `/`, **Api location** sur `api` et
+**Output location** sur `dist`. Azure peut générer le workflow GitHub Actions
+nécessaire. La configuration `public/staticwebapp.config.json` active le
+fallback vers `index.html` et sélectionne le runtime API Node.js 20.
