@@ -73,3 +73,6 @@ ressource, configurez **App location** sur `/`, **Api location** sur `api` et
 **Output location** sur `dist`. Azure peut g√©n√©rer le workflow GitHub Actions
 n√©cessaire. La configuration `public/staticwebapp.config.json` active le
 fallback vers `index.html` et s√©lectionne le runtime API Node.js 20.
+
+## Test de prÈvisualisation Azure
+Cette modification permet de vÈrifier le dÈploiement automatique lors d'une Pull Request.
