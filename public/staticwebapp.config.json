@@ -1,0 +1,13 @@
+{
+  "navigationFallback": {
+    "rewrite": "/index.html",
+    "exclude": [
+      "/api/*",
+      "/assets/*",
+      "/**/*.{png,jpg,jpeg,gif,svg,webp,avif,ico}"
+    ]
+  },
+  "platform": {
+    "apiRuntime": "node:20"
+  }
+}
