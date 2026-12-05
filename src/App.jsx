@@ -52,8 +52,10 @@ function App() {
       } catch (requestError) {
         if (!controller.signal.aborted) {
           setError(
-            requestError instanceof Error
-              ? requestError.message
+            requestError instanceof TypeError
+              ? "Impossible de contacter l’API. Vérifiez qu’elle est démarrée, puis réessayez."
+              : requestError instanceof Error
+                ? requestError.message
               : "Une erreur inattendue est survenue.",
           );
         }

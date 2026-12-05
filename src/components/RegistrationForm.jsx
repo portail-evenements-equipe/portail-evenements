@@ -44,8 +44,10 @@ function RegistrationForm({ event, onClose }) {
       setStatus("success");
     } catch (requestError) {
       setMessage(
-        requestError instanceof Error
-          ? requestError.message
+        requestError instanceof TypeError || requestError instanceof SyntaxError
+          ? "Impossible de contacter le serveur. Vérifiez votre connexion, puis réessayez."
+          : requestError instanceof Error
+            ? requestError.message
           : "Une erreur inattendue est survenue.",
       );
       setStatus("error");
