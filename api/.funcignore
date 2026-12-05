@@ -1,6 +1,7 @@
 .git*
 .vscode
 local.settings.json
+local.settings.example.json
 node_modules
 *.log
 tests

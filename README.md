@@ -33,6 +33,18 @@ Dans un second terminal, démarrez l’API :
 ```sh
 cd api
 npm install
+```
+
+Créez le fichier de configuration local à partir du modèle :
+
+```powershell
+Copy-Item local.settings.example.json local.settings.json
+```
+
+Sous macOS, Linux ou Git Bash, utilisez
+`cp local.settings.example.json local.settings.json`. Puis démarrez l’API :
+
+```sh
 npm start
 ```
 
