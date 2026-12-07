@@ -8,9 +8,10 @@
     "start": "func start"
   },
   "engines": {
-    "node": ">=20"
+    "node": ">=22"
   },
   "dependencies": {
-    "@azure/functions": "^4.7.2"
+    "@azure/functions": "^4.7.2",
+    "mssql": "^12.8.4"
   }
 }
