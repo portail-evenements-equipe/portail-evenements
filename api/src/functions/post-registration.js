@@ -1,12 +1,13 @@
 import { app } from "@azure/functions";
 import { events } from "../data/events.js";
+import { saveRegistration } from "../lib/db.js";
 import { validateRegistration } from "../validation.js";
 
 app.http("postRegistration", {
   methods: ["POST"],
   authLevel: "anonymous",
   route: "registrations",
-  handler: async (request) => {
+  handler: async (request, context) => {
     let input;
 
     try {
@@ -30,12 +31,29 @@ app.http("postRegistration", {
       };
     }
 
-    const event = events.find((item) => item.id === input.eventId.trim());
+    const registration = {
+      eventId: input.eventId.trim(),
+      nom: input.nom.trim(),
+      email: input.email.trim(),
+    };
+    const event = events.find((item) => item.id === registration.eventId);
+
+    try {
+      await saveRegistration(registration);
+    } catch (error) {
+      context.error("Failed to save event registration.", error);
+      return {
+        status: 500,
+        jsonBody: {
+          error: "L’inscription n’a pas pu être enregistrée. Veuillez réessayer.",
+        },
+      };
+    }
 
     return {
       status: 201,
       jsonBody: {
-        confirmation: `Merci ${input.nom.trim()}, votre inscription à « ${event.titre} » est confirmée.`,
+        confirmation: `Merci ${registration.nom}, votre inscription à « ${event.titre} » est confirmée.`,
       },
     };
   },
